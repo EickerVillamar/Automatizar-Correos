@@ -1,5 +1,5 @@
 CATEGORIAS_PALABRAS_CLAVE = {
-    "soporte": ["error", "falla", "no funciona", "problema", "bug"],
+    "soporte": ["error", "falla", "no funciona", "problema"],
     "facturacion": ["factura", "pago", "cobro", "recibo"],
     "reclamo": ["reclamo", "queja", "molesto", "insatisfecho"],
 }
