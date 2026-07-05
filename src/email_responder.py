@@ -1,5 +1,5 @@
 CATEGORIAS_PALABRAS_CLAVE = {
-    "soporte": ["error", "falla", "no funciona", "problema"],
+    "soporte": ["error", "falla", "no funciona", "problema","bug"],
     "facturacion": ["factura", "pago", "cobro", "recibo"],
     "reclamo": ["reclamo", "queja", "molesto", "insatisfecho"],
 }
@@ -27,3 +27,20 @@ def clasificar_correo(asunto, cuerpo):
 def responder_correo(asunto, cuerpo):
     categoria = clasificar_correo(asunto, cuerpo)
     return RESPUESTAS[categoria]
+
+
+if __name__ == "__main__":
+    correos_de_prueba = [
+        ("Error critico", "El sistema no funciona desde esta manana, aparece un problema al iniciar"),
+        ("Consulta de pago", "No he recibido la factura ni el recibo de mi ultimo pago"),
+        ("Muy mal servicio", "Estoy insatisfecho, quiero poner un reclamo formal"),
+        ("Saludos", "Buenas tardes, queria saber el horario de atencion"),
+        ("Hola", "Solo queria saludar, no tengo ninguna consulta puntual"),
+    ]
+
+    for asunto, cuerpo in correos_de_prueba:
+        print("----------------------------------------")
+        print(f"Asunto:    {asunto}")
+        print(f"Cuerpo:    {cuerpo}")
+        print(f"Categoria: {clasificar_correo(asunto, cuerpo)}")
+        print(f"Respuesta: {responder_correo(asunto, cuerpo)}")
